@@ -6,12 +6,36 @@
      HERO
      ══════════════════════════════════════════════════════════════════ -->
 <section class="hero" id="hero">
+    <canvas id="hero-canvas" class="hero__canvas"></canvas>
     <div class="hero__drone-bg"></div>
     <div class="hero__bg"></div>
+
+    <!-- Live UAV Telemetry HUD Badge -->
+    <div class="hero__hud animate-on-scroll">
+        <div class="hud__item">
+            <span class="hud__label">SYS STATUS</span>
+            <span class="hud__val hud__val--green"><span class="hud__pulse"></span> AUTO NAV</span>
+        </div>
+        <div class="hud__item">
+            <span class="hud__label">ALTITUDE</span>
+            <span class="hud__val" id="hud-alt">124.5 m</span>
+        </div>
+        <div class="hud__item">
+            <span class="hud__label">AIRSPEED</span>
+            <span class="hud__val" id="hud-spd">14.2 m/s</span>
+        </div>
+        <div class="hud__item">
+            <span class="hud__label">LINK RATE</span>
+            <span class="hud__val">100 Hz</span>
+        </div>
+    </div>
+
     <div class="hero__content container">
         <p class="hero__label animate-on-scroll">Electronic Systems · IIT Madras</p>
         <h1 class="hero__title animate-on-scroll">Vaibhav Parashari</h1>
-        <p class="hero__tagline animate-on-scroll">Building autonomous aerial systems</p>
+        <p class="hero__tagline animate-on-scroll">
+            <span id="hero-typewriter">Building autonomous aerial systems</span><span class="type-cursor">|</span>
+        </p>
         <div class="hero__actions animate-on-scroll">
             <a href="#work" class="btn btn--primary">Explore Work</a>
             <a href="https://github.com/Bishu-crypto" target="_blank" rel="noopener" class="btn btn--ghost">
