@@ -378,7 +378,7 @@ h1,h2,h3,h4,h5,h6 { font-family: var(--font-heading); color: var(--text-bright);
 /* ═══════════════════════════════════════════════════════════════════
    SECTION HEADERS
    ═══════════════════════════════════════════════════════════════════ */
-.work, .about, .contact { padding: var(--section-pad) 0; }
+.work, .skills, .about, .contact { padding: var(--section-pad) 0; }
 .section-header { text-align: center; max-width: 600px; margin: 0 auto 3.5rem; }
 .section-header__label {
   font-size: 0.8rem; color: var(--accent); text-transform: uppercase;
@@ -386,6 +386,39 @@ h1,h2,h3,h4,h5,h6 { font-family: var(--font-heading); color: var(--text-bright);
 }
 .section-header__title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; margin-bottom: 0.75rem; }
 .section-header__desc { color: var(--text-dim); font-size: 1.05rem; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   SKILLS & TECHNICAL COMPETENCIES GRID
+   ═══════════════════════════════════════════════════════════════════ */
+.skills-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1.5rem;
+}
+.skills-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 1.75rem;
+  transition: all 0.3s var(--ease);
+}
+.skills-card:hover {
+  border-color: var(--border-glow); transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25), 0 0 20px var(--accent-glow);
+}
+.skills-card__header {
+  display: flex; align-items: center; gap: 0.75rem;
+  margin-bottom: 1.25rem; color: var(--accent);
+}
+.skills-card__header h3 {
+  font-size: 1.1rem; font-weight: 700; color: var(--text-bright);
+}
+.skills-card__tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tag--skill {
+  font-size: 0.78rem; padding: 0.3rem 0.75rem; border-radius: 6px;
+  background: var(--bg-card-alt); border: 1px solid var(--border);
+  color: var(--text); font-weight: 500; transition: all 0.2s var(--ease);
+}
+.skills-card:hover .tag--skill {
+  border-color: rgba(0,180,216,0.3); color: var(--text-bright);
+}
 
 /* ═══════════════════════════════════════════════════════════════════
    PROJECT CARDS — FEATURED (case-study layout)
