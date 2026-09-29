@@ -121,31 +121,34 @@ PROJECTS = [
         "banner_image": "images/projects/aerial-manipulator-banner.png",
     },
     # ------------------------------------------------------------------
-    # 5. NL-Drone-Agent — work in progress
+    # 5. NL-Drone-Agent — natural-language drone autonomy & simulation
     # ------------------------------------------------------------------
     {
         "id": "nl-drone-agent",
         "title": "NL-Drone-Agent",
         "category": "drone",
-        "status": "in-progress",
-        "featured": False,
+        "status": "complete",
+        "featured": True,
         "repo": "quadcopter-autonomy",
         "path": "projects/nl-drone-agent",
         "short_description": (
-            "Natural-language dialogue agent for autonomous drone control. "
-            "An LLM tool-calling layer constrains free-text commands into "
-            "validated function calls (takeoff, goto, land, hold), backed by "
-            "a deterministic safety validation layer with hard physical bounds "
-            "and a 6-DOF cascaded position/attitude controller. Demonstrated "
-            "in a MuJoCo physics simulation with rendered flight video and "
-            "telemetry plots."
+            "Natural-language flight control for autonomous UAVs. Plain "
+            "English commands pass through an LLM tool-calling layer, a "
+            "deterministic safety validation layer with hard physical bounds, "
+            "and a cascaded 6-DOF position and attitude controller before "
+            "ever reaching the vehicle — the LLM proposes, the safety layer "
+            "disposes. Features a swappable physics simulation backend "
+            "between MuJoCo and a custom-built headless C++ 6-DOF physics "
+            "engine (voyager-sim) bridged via pybind11 with zero changes to "
+            "the language or safety stack, verified across full autonomous "
+            "missions with sub-millimeter trajectory agreement."
         ),
         "tech_stack": [
-            "Python", "MuJoCo", "LLM Tool-Calling",
-            "6-DOF Control", "Safety Validation",
+            "Python", "C++", "MuJoCo", "pybind11",
+            "LLM Tool-Calling", "6-DOF Control", "Safety Bounds",
         ],
-        "card_image": None,
-        "banner_image": None,
+        "card_image": "images/projects/nl-drone-agent-card.png",
+        "banner_image": "images/projects/nl-drone-agent-banner.png",
     },
 ]
 
