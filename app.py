@@ -16,7 +16,7 @@ from github_cache import (
     get_repo_commits,
     get_user_events,
 )
-from projects import get_drone_projects, get_project_by_id
+from projects import get_drone_projects, get_project_by_id, get_adjacent_projects
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY", "dev-key-change-in-production")
@@ -76,12 +76,16 @@ def project_detail(project_id):
                 })
         repo_details = get_repo_details(proj["repo"])
 
+    prev_project, next_project = get_adjacent_projects(project_id)
+
     return render_template(
         "project.html",
         project=proj,
         readme_html=readme_html,
         commits=commits,
         repo_details=repo_details,
+        prev_project=prev_project,
+        next_project=next_project,
     )
 
 

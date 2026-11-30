@@ -2,10 +2,18 @@
 {% block title %}{{ project.title }} | Vaibhav Parashari{% endblock %}
 
 {% block content %}
-<!-- ── Banner ─────────────────────────────────────────────────────── -->
+<div id="top" aria-hidden="true"></div>
+
+<!-- ── Case Study Hero Banner ─────────────────────────────────────── -->
 <section class="project-hero">
     {% if project.banner_image %}
-    <img src="{{ url_for('static', filename=project.banner_image) }}" alt="{{ project.title }}" class="project-hero__img">
+    <img
+        src="{{ url_for('static', filename=project.banner_image) }}"
+        alt="{{ project.title }}"
+        class="project-hero__img"
+        fetchpriority="high"
+        decoding="async"
+    >
     {% else %}
     <div class="project-hero__placeholder">
         <span>{{ project.title }}</span>
@@ -16,32 +24,60 @@
     {% endif %}
     <div class="project-hero__overlay">
         <div class="container">
-            <a href="{{ url_for('index') }}#work" class="project-hero__back">← Back to Projects</a>
-            <h1 class="project-hero__title">{{ project.title }}</h1>
-            <div class="project-hero__tags">
-                {% for tech in project.tech_stack %}
-                <span class="tag">{{ tech }}</span>
-                {% endfor %}
+            <a href="{{ url_for('index') }}#work" class="project-hero__back">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                All Aerial Systems
+            </a>
+
+            <div class="project-hero__kicker">
+                {% if project.domain %}<span>{{ project.domain }}</span>{% endif %}
+                {% if project.role %}<span aria-hidden="true">·</span><span>{{ project.role }}</span>{% endif %}
+                {% if project.year %}<span aria-hidden="true">·</span><span>{{ project.year }}</span>{% endif %}
             </div>
-            {% if repo_details %}
+
+            <h1 class="project-hero__title">{{ project.title }}</h1>
+
             <div class="project-hero__meta">
-                <a href="{{ repo_details.html_url }}" target="_blank" rel="noopener" class="btn btn--ghost btn--sm">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                    View on GitHub
+                {% if repo_details %}
+                <a href="{{ repo_details.html_url }}" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                    View Repository
                 </a>
                 {% if repo_details.stargazers_count %}
                 <span class="project-hero__stat">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                     {{ repo_details.stargazers_count }} stars
                 </span>
                 {% endif %}
+                {% endif %}
             </div>
-            {% endif %}
         </div>
     </div>
 </section>
 
-<!-- ── Content ────────────────────────────────────────────────────── -->
+<!-- ── Engineering Highlights Strip ───────────────────────────────── -->
+{% if project.highlights %}
+<section class="project-specs-bar" aria-label="Key engineering specifications">
+    <div class="container">
+        <dl class="project-specs-bar__grid">
+            {% for h in project.highlights %}
+            <div class="project-specs-bar__item">
+                <dt>{{ h.label }}</dt>
+                <dd>{{ h.value }}</dd>
+            </div>
+            {% endfor %}
+            {% if project.year %}
+            <div class="project-specs-bar__item">
+                <dt>Timeline</dt>
+                <dd>{{ project.year }}</dd>
+            </div>
+            {% endif %}
+        </dl>
+    </div>
+</section>
+{% endif %}
+
+<!-- ── Case Study Content ─────────────────────────────────────────── -->
 <div class="project-content container">
     <div class="project-content__grid">
         <!-- README Column -->
@@ -49,8 +85,11 @@
             {% if readme_html %}
             <div class="readme-embed">
                 <div class="readme-embed__header">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                    README.md
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <span>Technical Documentation · README.md</span>
+                    {% if project.path %}
+                    <span class="readme-embed__path">{{ project.path }}</span>
+                    {% endif %}
                 </div>
                 <div class="readme-embed__body">
                     {{ readme_html | safe }}
@@ -58,30 +97,37 @@
             </div>
             {% else %}
             <div class="readme-embed readme-embed--empty">
-                <p>No README available for this project yet.</p>
+                <p>Technical documentation for this system is hosted directly in the repository.</p>
                 {% if repo_details %}
-                <a href="{{ repo_details.html_url }}" target="_blank" rel="noopener" class="btn btn--ghost">View Repository →</a>
+                <a href="{{ repo_details.html_url }}" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">View Repository →</a>
                 {% endif %}
             </div>
             {% endif %}
         </div>
 
-        <!-- Sidebar: Commits + Info -->
+        <!-- Sidebar: Executive Summary, Architecture & Stack, Engineering Activity -->
         <aside class="project-content__sidebar">
-            <!-- Description -->
-            <div class="sidebar-card">
-                <h3 class="sidebar-card__title">About</h3>
+            <div class="sidebar-card sheen-card">
+                <h2 class="sidebar-card__title">Executive Summary</h2>
                 <p class="sidebar-card__text">{{ project.short_description }}</p>
             </div>
 
-            <!-- Recent Commits -->
+            <div class="sidebar-card sheen-card">
+                <h2 class="sidebar-card__title">Architecture &amp; Stack</h2>
+                <div class="sidebar-card__tags">
+                    {% for tech in project.tech_stack %}
+                    <span class="tag">{{ tech }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
             {% if commits %}
-            <div class="sidebar-card">
-                <h3 class="sidebar-card__title">Recent Commits</h3>
+            <div class="sidebar-card sheen-card">
+                <h2 class="sidebar-card__title">Engineering Activity</h2>
                 <ul class="commit-list">
                     {% for c in commits %}
                     <li class="commit-list__item">
-                        <a href="{{ c.url }}" target="_blank" rel="noopener" class="commit-list__link">
+                        <a href="{{ c.url }}" target="_blank" rel="noopener noreferrer" class="commit-list__link">
                             <code class="commit-list__sha">{{ c.sha }}</code>
                             <span class="commit-list__msg">{{ c.message }}</span>
                             <span class="commit-list__date">{{ c.date }}</span>
@@ -91,17 +137,30 @@
                 </ul>
             </div>
             {% endif %}
-
-            <!-- Tech Stack -->
-            <div class="sidebar-card">
-                <h3 class="sidebar-card__title">Tech Stack</h3>
-                <div class="sidebar-card__tags">
-                    {% for tech in project.tech_stack %}
-                    <span class="tag">{{ tech }}</span>
-                    {% endfor %}
-                </div>
-            </div>
         </aside>
     </div>
+
+    <!-- Previous / Next Case Study Navigation -->
+    {% if prev_project or next_project %}
+    <nav class="project-pager" aria-label="Adjacent case studies">
+        {% if prev_project %}
+        <a href="{{ url_for('project_detail', project_id=prev_project.id) }}" class="project-pager__card project-pager__card--prev">
+            <span class="project-pager__dir">← Previous System</span>
+            <span class="project-pager__title">{{ prev_project.title }}</span>
+            <span class="project-pager__domain">{{ prev_project.domain | default('') }}</span>
+        </a>
+        {% else %}
+        <div></div>
+        {% endif %}
+
+        {% if next_project %}
+        <a href="{{ url_for('project_detail', project_id=next_project.id) }}" class="project-pager__card project-pager__card--next">
+            <span class="project-pager__dir">Next System →</span>
+            <span class="project-pager__title">{{ next_project.title }}</span>
+            <span class="project-pager__domain">{{ next_project.domain | default('') }}</span>
+        </a>
+        {% endif %}
+    </nav>
+    {% endif %}
 </div>
 {% endblock %}

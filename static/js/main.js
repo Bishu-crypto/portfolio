@@ -1,240 +1,238 @@
 /* ═══════════════════════════════════════════════════════════════════
-   main.js — Interactive Hero Motion, UAV Telemetry, Typewriter & Theme System
+   main.js — Theme System, Scrollspy, Project Filtering & Micro-UX
    ═══════════════════════════════════════════════════════════════════ */
 
 (function () {
   "use strict";
 
-  // ── 1. Dark / Light Theme Toggle ─────────────────────────────────
+  const root = document.documentElement;
+  const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+  const sysDarkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+  // ── 1. Color Scheme Toggle (Respects OS Preference + Cross-Tab Sync) ──
+  function getSystemScheme() {
+    return sysDarkQuery.matches ? "dark" : "light";
+  }
+
+  function getStoredScheme() {
+    try {
+      const v = localStorage.getItem("color-scheme");
+      return v === "light" || v === "dark" ? v : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function applyScheme(stored) {
+    const resolved = stored || getSystemScheme();
+    if (colorSchemeMeta) {
+      colorSchemeMeta.content = stored || "light dark";
+    }
+    root.setAttribute("data-theme", resolved);
+  }
+
+  applyScheme(getStoredScheme());
+
   const themeToggleBtn = document.getElementById("theme-toggle");
-  const storedTheme = localStorage.getItem("theme");
-  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-  function setTheme(theme) {
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("theme", theme);
-  }
-
-  if (storedTheme) {
-    setTheme(storedTheme);
-  } else {
-    setTheme(prefersDark ? "dark" : "dark"); // Default to dark theme for aerospace feel
-  }
-
   if (themeToggleBtn) {
     themeToggleBtn.addEventListener("click", () => {
-      const currentTheme = document.documentElement.getAttribute("data-theme") || "dark";
-      const newTheme = currentTheme === "dark" ? "light" : "dark";
-      setTheme(newTheme);
+      const currentRendered = getStoredScheme() || getSystemScheme();
+      const target = currentRendered === "dark" ? "light" : "dark";
+      const system = getSystemScheme();
+
+      try {
+        if (target === system) {
+          localStorage.removeItem("color-scheme");
+          applyScheme(null);
+        } else {
+          localStorage.setItem("color-scheme", target);
+          applyScheme(target);
+        }
+      } catch (_) {
+        applyScheme(target);
+      }
     });
   }
 
-  // ── 2. Intersection Observer (Scroll Animations) ─────────────────
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
-  );
-
-  document.querySelectorAll(".animate-on-scroll").forEach((el) => {
-    observer.observe(el);
+  // Follow OS changes when no explicit override is stored
+  sysDarkQuery.addEventListener("change", () => {
+    if (!getStoredScheme()) {
+      applyScheme(null);
+    }
   });
 
-  // ── 3. Mobile Navigation Menu Toggle ──────────────────────────────
-  const toggle = document.getElementById("nav-toggle");
-  const links = document.getElementById("nav-links");
-  if (toggle && links) {
-    toggle.addEventListener("click", () => {
-      toggle.classList.toggle("active");
-      links.classList.toggle("active");
+  // Sync theme changes across browser tabs
+  window.addEventListener("storage", (event) => {
+    if (event.key === "color-scheme") {
+      applyScheme(getStoredScheme());
+    }
+  });
+
+  // ── 2. Opt-In Scroll Reveal Animations ───────────────────────────────
+  const animatedEls = document.querySelectorAll(".animate-on-scroll");
+  if (animatedEls.length && "IntersectionObserver" in window) {
+    root.classList.add("js-ready");
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -32px 0px" }
+    );
+
+    animatedEls.forEach((el) => revealObserver.observe(el));
+  }
+
+  // ── 3. Scroll Progress Hairline ──────────────────────────────────────
+  const progressBar = document.getElementById("nav-progress");
+  if (progressBar) {
+    let ticking = false;
+    function updateProgress() {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+      progressBar.style.transform = `scaleX(${ratio})`;
+      ticking = false;
+    }
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          window.requestAnimationFrame(updateProgress);
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
+    updateProgress();
+  }
+
+  // ── 4. Scrollspy Active Navigation ───────────────────────────────────
+  const navSectionLinks = document.querySelectorAll(".nav__links a[data-section]");
+  if (navSectionLinks.length && "IntersectionObserver" in window) {
+    const sections = Array.from(navSectionLinks)
+      .map((link) => document.getElementById(link.dataset.section))
+      .filter(Boolean);
+
+    if (sections.length) {
+      const spyObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              navSectionLinks.forEach((link) => {
+                link.classList.toggle("is-active", link.dataset.section === id);
+              });
+            }
+          });
+        },
+        { rootMargin: "-35% 0px -55% 0px" }
+      );
+
+      sections.forEach((sec) => spyObserver.observe(sec));
+    }
+  }
+
+  // ── 5. Mobile Navigation Menu ────────────────────────────────────────
+  const navToggle = document.getElementById("nav-toggle");
+  const navLinks = document.getElementById("nav-links");
+
+  function closeMobileMenu() {
+    if (!navToggle || !navLinks) return;
+    navToggle.classList.remove("active");
+    navLinks.classList.remove("active");
+    navToggle.setAttribute("aria-expanded", "false");
+  }
+
+  if (navToggle && navLinks) {
+    navToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("active");
+      navToggle.classList.toggle("active", isOpen);
+      navToggle.setAttribute("aria-expanded", String(isOpen));
     });
-    links.querySelectorAll("a").forEach((a) => {
-      a.addEventListener("click", () => {
-        toggle.classList.remove("active");
-        links.classList.remove("active");
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMobileMenu);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && navLinks.classList.contains("active")) {
+        closeMobileMenu();
+        navToggle.focus();
+      }
+    });
+  }
+
+  // ── 6. Project Discipline Filter ─────────────────────────────────────
+  const filterButtons = document.querySelectorAll(".filter-pill[data-filter]");
+  const projectCards = document.querySelectorAll("#project-list .project-card");
+
+  if (filterButtons.length && projectCards.length) {
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const group = btn.dataset.filter;
+
+        filterButtons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+
+        projectCards.forEach((card) => {
+          const matches = group === "all" || card.dataset.group === group;
+          card.hidden = !matches;
+          if (matches) {
+            card.classList.add("visible");
+          }
+        });
       });
     });
   }
 
-  // ── 4. Typewriter Animation ──────────────────────────────────────
-  const typewriterEl = document.getElementById("hero-typewriter");
-  if (typewriterEl) {
-    const phrases = [
-      "Building autonomous aerial systems",
-      "PX4 SITL & ROS 2 Control Stacks",
-      "Heavy-Lift UAV Airframe Engineering",
-      "Mahony AHRS & MAVLink Telemetry",
-      "Null-Space Manipulator Control"
-    ];
-    let phraseIdx = 0;
-    let charIdx = 0;
-    let isDeleting = false;
-    let typeSpeed = 70;
+  // ── 7. Copy Email Button ─────────────────────────────────────────────
+  const copyBtn = document.getElementById("copy-email-btn");
+  const copyLabel = document.getElementById("copy-email-label");
 
-    function typeLoop() {
-      const currentPhrase = phrases[phraseIdx];
-      if (isDeleting) {
-        typewriterEl.textContent = currentPhrase.substring(0, charIdx - 1);
-        charIdx--;
-        typeSpeed = 35;
-      } else {
-        typewriterEl.textContent = currentPhrase.substring(0, charIdx + 1);
-        charIdx++;
-        typeSpeed = 70;
+  if (copyBtn && copyLabel) {
+    let resetTimer = null;
+    copyBtn.addEventListener("click", async () => {
+      const email = copyBtn.dataset.email;
+      if (!email) return;
+
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch (_) {
+        const tmp = document.createElement("textarea");
+        tmp.value = email;
+        tmp.style.position = "fixed";
+        tmp.style.opacity = "0";
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand("copy");
+        document.body.removeChild(tmp);
       }
 
-      if (!isDeleting && charIdx === currentPhrase.length) {
-        isDeleting = true;
-        typeSpeed = 2200; // Pause at full phrase
-      } else if (isDeleting && charIdx === 0) {
-        isDeleting = false;
-        phraseIdx = (phraseIdx + 1) % phrases.length;
-        typeSpeed = 400; // Pause before new phrase
-      }
-
-      setTimeout(typeLoop, typeSpeed);
-    }
-    setTimeout(typeLoop, 1000);
+      copyLabel.textContent = "Copied";
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        copyLabel.textContent = "Copy Email";
+      }, 2000);
+    });
   }
 
-  // ── 5. UAV Telemetry Simulator Micro-Updates ─────────────────────
-  const altEl = document.getElementById("hud-alt");
-  const spdEl = document.getElementById("hud-spd");
-
-  if (altEl && spdEl) {
-    let baseAlt = 124.5;
-    let baseSpd = 14.2;
-
-    setInterval(() => {
-      baseAlt += (Math.random() - 0.48) * 0.4;
-      baseSpd += (Math.random() - 0.49) * 0.3;
-      altEl.textContent = `${baseAlt.toFixed(1)} m`;
-      spdEl.textContent = `${baseSpd.toFixed(1)} m/s`;
-    }, 1200);
+  // ── 8. Subtle Machined-Glass Surface Sheen ───────────────────────────
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!prefersReducedMotion) {
+    document.querySelectorAll(".sheen-card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      }, { passive: true });
+    });
   }
-
-  // ── 6. Interactive Motion Canvas (Particles + Target Radar) ───────
-  const canvas = document.getElementById("hero-canvas");
-  if (!canvas) return;
-
-  const ctx = canvas.getContext("2d");
-  let width, height;
-  let particles = [];
-  let mouse = { x: null, y: null, radius: 150 };
-  let angle = 0;
-
-  function initCanvas() {
-    width = canvas.width = canvas.offsetWidth;
-    height = canvas.height = canvas.offsetHeight;
-    particles = [];
-
-    const count = Math.floor((width * height) / 14000);
-    for (let i = 0; i < count; i++) {
-      particles.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.8,
-        vy: (Math.random() - 0.5) * 0.8,
-        size: Math.random() * 2 + 1,
-      });
-    }
-  }
-
-  window.addEventListener("resize", initCanvas);
-  canvas.addEventListener("mousemove", (e) => {
-    const rect = canvas.getBoundingClientRect();
-    mouse.x = e.clientX - rect.left;
-    mouse.y = e.clientY - rect.top;
-  });
-  canvas.addEventListener("mouseleave", () => {
-    mouse.x = null;
-    mouse.y = null;
-  });
-
-  function animateCanvas() {
-    ctx.clearRect(0, 0, width, height);
-
-    // Get current theme color accent
-    const isLight = document.documentElement.getAttribute("data-theme") === "light";
-    const particleColor = isLight ? "rgba(0, 119, 182, 0.45)" : "rgba(0, 180, 216, 0.5)";
-    const lineColor = isLight ? "rgba(0, 119, 182, 0.08)" : "rgba(0, 180, 216, 0.1)";
-
-    // Update & draw particles
-    for (let i = 0; i < particles.length; i++) {
-      let p = particles[i];
-      p.x += p.vx;
-      p.y += p.vy;
-
-      if (p.x < 0 || p.x > width) p.vx *= -1;
-      if (p.y < 0 || p.y > height) p.vy *= -1;
-
-      // Mouse repulsion / magnet reaction
-      if (mouse.x !== null && mouse.y !== null) {
-        let dx = mouse.x - p.x;
-        let dy = mouse.y - p.y;
-        let dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < mouse.radius) {
-          p.x -= (dx / dist) * 1.5;
-          p.y -= (dy / dist) * 1.5;
-        }
-      }
-
-      ctx.fillStyle = particleColor;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Draw constellation connections
-      for (let j = i + 1; j < particles.length; j++) {
-        let p2 = particles[j];
-        let dx = p.x - p2.x;
-        let dy = p.y - p2.y;
-        let dist = Math.sqrt(dx * dx + dy * dy);
-
-        if (dist < 110) {
-          ctx.strokeStyle = lineColor;
-          ctx.lineWidth = 1 - dist / 110;
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(p2.x, p2.y);
-          ctx.stroke();
-        }
-      }
-    }
-
-    // Draw Subtle Rotating Radar Sweep Crosshair at Canvas Center
-    ctx.save();
-    const cx = width / 2;
-    const cy = height / 2;
-    angle += 0.005;
-
-    ctx.strokeStyle = isLight ? "rgba(0, 119, 182, 0.05)" : "rgba(0, 180, 216, 0.06)";
-    ctx.lineWidth = 1;
-
-    // Radar rings
-    ctx.beginPath();
-    ctx.arc(cx, cy, 140, 0, Math.PI * 2);
-    ctx.arc(cx, cy, 260, 0, Math.PI * 2);
-    ctx.stroke();
-
-    // Radar line sweep
-    ctx.translate(cx, cy);
-    ctx.rotate(angle);
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(260, 0);
-    ctx.stroke();
-    ctx.restore();
-
-    requestAnimationFrame(animateCanvas);
-  }
-
-  initCanvas();
-  animateCanvas();
 })();

@@ -2,187 +2,452 @@
 {% block title %}Vaibhav Parashari | Autonomous Aerial Systems{% endblock %}
 
 {% block content %}
+<div id="top" aria-hidden="true"></div>
+
 <!-- ══════════════════════════════════════════════════════════════════
-     HERO
+     HERO — BESPOKE EDITORIAL & ENGINEER PROFILE DOSSIER
      ══════════════════════════════════════════════════════════════════ -->
 <section class="hero" id="hero">
-    <canvas id="hero-canvas" class="hero__canvas"></canvas>
-    <div class="hero__drone-bg"></div>
-    <div class="hero__bg"></div>
+    <canvas id="hero-3d-canvas" class="hero__canvas" aria-hidden="true"></canvas>
+    <div class="hero__ambient" aria-hidden="true"></div>
+    <div class="hero__grain" aria-hidden="true"></div>
 
-    <!-- Live UAV Telemetry HUD Badge -->
-    <div class="hero__hud animate-on-scroll">
-        <div class="hud__item">
-            <span class="hud__label">SYS STATUS</span>
-            <span class="hud__val hud__val--green"><span class="hud__pulse"></span> AUTO NAV</span>
+    <div class="hero__inner container">
+        <!-- Left: Editorial Identity & Positioning -->
+        <div class="hero__content">
+            <div class="hero__status animate-on-scroll">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>Open to Autonomous UAV R&amp;D &amp; Systems Roles</span>
+            </div>
+
+            <p class="hero__eyebrow animate-on-scroll">Vaibhav Parashari · Electronic Systems, IIT Madras</p>
+
+            <h1 class="hero__title animate-on-scroll">
+                Architecting autonomous aerial systems from first principles to <em class="editorial-italic">flight.</em>
+            </h1>
+
+            <p class="hero__lead animate-on-scroll">
+                Full-stack UAV engineering spanning heavy-lift airframe aerodynamics,
+                deterministic safety-bounded autonomy, PX4 &amp; ROS&nbsp;2 flight middleware,
+                and bare-metal MAVLink avionics — engineered for precision in simulation and hardware.
+            </p>
+
+            <div class="hero__actions animate-on-scroll">
+                <a href="#work" class="btn btn--primary">
+                    View Case Studies
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+                <a href="#digital-twin" class="btn btn--ghost">
+                    Enter 3D Flight Lab
+                </a>
+                <a href="https://github.com/Bishu-crypto" target="_blank" rel="noopener noreferrer" class="btn btn--subtle">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                    GitHub
+                </a>
+            </div>
         </div>
-        <div class="hud__item">
-            <span class="hud__label">ALTITUDE</span>
-            <span class="hud__val" id="hud-alt">124.5 m</span>
-        </div>
-        <div class="hud__item">
-            <span class="hud__label">AIRSPEED</span>
-            <span class="hud__val" id="hud-spd">14.2 m/s</span>
-        </div>
-        <div class="hud__item">
-            <span class="hud__label">LINK RATE</span>
-            <span class="hud__val">100 Hz</span>
-        </div>
+
+        <!-- Right: Premium Engineer Profile Dossier -->
+        <aside class="profile-dossier sheen-card animate-on-scroll" aria-label="Engineer profile summary">
+            <div class="profile-dossier__header">
+                <div class="profile-dossier__portrait-wrap">
+                    {% if stats.avatar_url %}
+                    <img
+                        src="{{ stats.avatar_url }}"
+                        alt="Vaibhav Parashari"
+                        class="profile-dossier__portrait"
+                        width="84"
+                        height="84"
+                        decoding="async"
+                    >
+                    {% else %}
+                    <div class="profile-dossier__portrait profile-dossier__portrait--fallback" aria-hidden="true">VP</div>
+                    {% endif %}
+                    <span class="profile-dossier__online" aria-hidden="true"></span>
+                </div>
+
+                <div class="profile-dossier__identity">
+                    <span class="profile-dossier__tag">ENGINEER DOSSIER · 01</span>
+                    <h2 class="profile-dossier__name">Vaibhav Parashari</h2>
+                    <p class="profile-dossier__role">Autonomous Aerial Systems</p>
+                    <p class="profile-dossier__loc">IIT Madras · Electronic Systems</p>
+                </div>
+            </div>
+
+            <dl class="profile-dossier__stats">
+                <div class="profile-dossier__stat">
+                    <dt>Systems</dt>
+                    <dd>{{ "%02d" | format(projects | length) }}</dd>
+                </div>
+                <div class="profile-dossier__stat">
+                    <dt>Repositories</dt>
+                    <dd>{{ stats.public_repos }}</dd>
+                </div>
+                <div class="profile-dossier__stat">
+                    <dt>Stars</dt>
+                    <dd>{{ stats.total_stars }}</dd>
+                </div>
+            </dl>
+
+            <div class="profile-dossier__focus">
+                <span class="profile-dossier__focus-label">Core Specializations</span>
+                <div class="profile-dossier__chips">
+                    <span class="dossier-chip">PX4 &amp; ROS 2</span>
+                    <span class="dossier-chip">6-DOF Control</span>
+                    <span class="dossier-chip">BEM &amp; FEA</span>
+                    <span class="dossier-chip">MAVLink / ESP32</span>
+                </div>
+            </div>
+
+            <div class="profile-dossier__footer">
+                <span class="profile-dossier__lang">{{ stats.top_languages[:3] | join(' · ') }}</span>
+                <a href="#contact" class="profile-dossier__cta">Inquire →</a>
+            </div>
+        </aside>
     </div>
 
-    <div class="hero__content container">
-        <p class="hero__label animate-on-scroll">Electronic Systems · IIT Madras</p>
-        <h1 class="hero__title animate-on-scroll">Vaibhav Parashari</h1>
-        <p class="hero__tagline animate-on-scroll">
-            <span id="hero-typewriter">Building autonomous aerial systems</span><span class="type-cursor">|</span>
-        </p>
-        <div class="hero__actions animate-on-scroll">
-            <a href="#work" class="btn btn--primary">Explore Work</a>
-            <a href="https://github.com/Bishu-crypto" target="_blank" rel="noopener" class="btn btn--ghost">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                GitHub
-            </a>
-        </div>
+    <div class="hero__controls container">
+        <span class="hero__hint">Interactive 3D Flight Field · Move pointer to steer</span>
+        <button type="button" class="hero__motion-btn" id="hero-motion-toggle">
+            <span id="hero-motion-label">Pause 3D Field</span>
+        </button>
     </div>
 </section>
 
 <!-- ══════════════════════════════════════════════════════════════════
-     GITHUB STATS STRIP
+     SELECTED WORK — AERIAL SYSTEMS CASE STUDIES
      ══════════════════════════════════════════════════════════════════ -->
-<section class="stats-strip animate-on-scroll">
-    <div class="stats-strip__inner container">
-        <div class="stats-strip__item">
-            <span class="stats-strip__value">{{ stats.public_repos }}</span>
-            <span class="stats-strip__label">Repositories</span>
-        </div>
-        <div class="stats-strip__item">
-            <span class="stats-strip__value">{{ stats.total_stars }}</span>
-            <span class="stats-strip__label">Stars</span>
-        </div>
-        <div class="stats-strip__item">
-            <span class="stats-strip__value">{{ stats.top_languages | join(', ') }}</span>
-            <span class="stats-strip__label">Top Languages</span>
-        </div>
-        {% if events %}
-        <div class="stats-strip__item stats-strip__item--activity">
-            <span class="stats-strip__value">{{ events | length }}</span>
-            <span class="stats-strip__label">Recent Events</span>
-        </div>
-        {% endif %}
-    </div>
-</section>
-
-<!-- ══════════════════════════════════════════════════════════════════
-     AERIAL SYSTEMS — FEATURED PROJECTS
-     ══════════════════════════════════════════════════════════════════ -->
-<section class="work" id="work">
+<section class="section work" id="work">
     <div class="container">
-        <div class="section-header animate-on-scroll">
-            <span class="section-header__label">Featured Work</span>
-            <h2 class="section-header__title">Aerial Systems</h2>
-            <p class="section-header__desc">
-                Autonomous flight stacks, airframe engineering, embedded telemetry,
-                and manipulator control — from first-principles design to flying hardware.
+        <div class="section-head animate-on-scroll">
+            <div>
+                <span class="section-head__eyebrow">01 — Selected Systems</span>
+                <h2 class="section-head__title">Aerial Engineering &amp; <em class="editorial-italic">Research</em></h2>
+            </div>
+            <p class="section-head__desc">
+                Five end-to-end engineering dossiers spanning heavy-lift airframe design,
+                safety-verified AI autonomy, PX4 / ROS&nbsp;2 middleware, embedded avionics,
+                and coupled aerial manipulation.
             </p>
         </div>
 
-        <div class="project-grid">
+        <!-- Discipline Filter Bar -->
+        <div class="filter-bar animate-on-scroll" role="group" aria-label="Filter projects by discipline">
+            <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">
+                All Systems <span class="filter-pill__count">{{ projects | length }}</span>
+            </button>
+            <button type="button" class="filter-pill" data-filter="hardware" aria-pressed="false">
+                Airframe &amp; Hardware
+            </button>
+            <button type="button" class="filter-pill" data-filter="autonomy" aria-pressed="false">
+                Autonomy &amp; Control
+            </button>
+            <button type="button" class="filter-pill" data-filter="simulation" aria-pressed="false">
+                Simulation &amp; AI
+            </button>
+        </div>
+
+        <div class="project-list" id="project-list">
             {% for proj in projects %}
-            {% if proj.featured %}
-            <!-- ── Featured Project Card ─────────────────────────── -->
-            <article class="project-card project-card--featured animate-on-scroll" id="card-{{ proj.id }}">
+            <article
+                class="project-card {% if not proj.featured %}project-card--wip{% endif %} animate-on-scroll"
+                id="card-{{ proj.id }}"
+                data-group="{{ proj.filter_group | default('all') }}"
+            >
                 <a href="{{ url_for('project_detail', project_id=proj.id) }}" class="project-card__link">
-                    <div class="project-card__image">
+                    <div class="project-card__media">
                         {% if proj.card_image %}
-                        <img src="{{ url_for('static', filename=proj.card_image) }}" alt="{{ proj.title }}" loading="lazy">
+                        <img
+                            src="{{ url_for('static', filename=proj.card_image) }}"
+                            alt="{{ proj.title }}"
+                            {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+                            decoding="async"
+                        >
                         {% else %}
                         <div class="project-card__placeholder">
+                            {% if not proj.featured %}
+                            <span class="wip-badge">In Progress</span>
+                            {% endif %}
                             <span>{{ proj.title }}</span>
                         </div>
                         {% endif %}
+                        <span class="project-card__index" aria-hidden="true">{{ "%02d" | format(loop.index) }}</span>
                     </div>
-                    <div class="project-card__body">
-                        <h3 class="project-card__title">{{ proj.title }}</h3>
-                        <p class="project-card__desc">{{ proj.short_description }}</p>
-                        <div class="project-card__meta">
-                            <div class="project-card__tags">
-                                {% for tech in proj.tech_stack[:5] %}
-                                <span class="tag">{{ tech }}</span>
-                                {% endfor %}
-                                {% if proj.tech_stack | length > 5 %}
-                                <span class="tag tag--more">+{{ proj.tech_stack | length - 5 }}</span>
-                                {% endif %}
-                            </div>
-                            <div class="project-card__stats">
-                                {% if proj._stars is defined %}
-                                <span class="project-card__stat" title="Stars">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                                    {{ proj._stars }}
-                                </span>
-                                {% endif %}
-                                {% if proj._updated is defined %}
-                                <span class="project-card__stat" title="Last updated">{{ proj._updated }}</span>
-                                {% endif %}
-                            </div>
-                        </div>
-                        <span class="project-card__cta">View Project →</span>
-                    </div>
-                </a>
-            </article>
-            {% endif %}
-            {% endfor %}
 
-            {% for proj in projects %}
-            {% if not proj.featured %}
-            <!-- ── WIP Project Card ──────────────────────────────── -->
-            <article class="project-card project-card--wip animate-on-scroll" id="card-{{ proj.id }}">
-                <a href="{{ url_for('project_detail', project_id=proj.id) }}" class="project-card__link">
-                    <div class="project-card__image">
-                        <div class="project-card__placeholder project-card__placeholder--wip">
-                            <span class="wip-badge">In Progress</span>
-                            <span>{{ proj.title }}</span>
-                        </div>
-                    </div>
                     <div class="project-card__body">
+                        <div class="project-card__kicker">
+                            <span class="project-card__domain">{{ proj.domain | default('Aerial System') }}</span>
+                            {% if proj.year %}
+                            <span class="project-card__year">{{ proj.year }}</span>
+                            {% endif %}
+                        </div>
+
                         <h3 class="project-card__title">{{ proj.title }}</h3>
                         <p class="project-card__desc">{{ proj.short_description }}</p>
-                        <div class="project-card__meta">
+
+                        {% if proj.highlights %}
+                        <dl class="project-card__specs">
+                            {% for h in proj.highlights %}
+                            <div class="spec-cell">
+                                <dt>{{ h.label }}</dt>
+                                <dd>{{ h.value }}</dd>
+                            </div>
+                            {% endfor %}
+                        </dl>
+                        {% endif %}
+
+                        <div class="project-card__footer">
                             <div class="project-card__tags">
-                                {% for tech in proj.tech_stack[:5] %}
+                                {% for tech in proj.tech_stack[:4] %}
                                 <span class="tag">{{ tech }}</span>
                                 {% endfor %}
+                                {% if proj.tech_stack | length > 4 %}
+                                <span class="tag tag--more">+{{ proj.tech_stack | length - 4 }}</span>
+                                {% endif %}
+                            </div>
+
+                            <div class="project-card__action-row">
+                                <div class="project-card__stats">
+                                    {% if proj._stars is defined %}
+                                    <span class="project-card__stat" title="GitHub Stars">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                        {{ proj._stars }}
+                                    </span>
+                                    {% endif %}
+                                    {% if proj._updated is defined %}
+                                    <span class="project-card__stat" title="Last updated">{{ proj._updated }}</span>
+                                    {% endif %}
+                                </div>
+                                <span class="project-card__cta">
+                                    Case Study
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                </span>
                             </div>
                         </div>
                     </div>
                 </a>
             </article>
-            {% endif %}
             {% endfor %}
         </div>
     </div>
 </section>
 
 <!-- ══════════════════════════════════════════════════════════════════
-     TECHNICAL COMPETENCIES & STACK
+     AUTONOMOUS FLIGHT LAB — 3D DIGITAL TWIN & ATTITUDE GIMBAL
      ══════════════════════════════════════════════════════════════════ -->
-<section class="skills" id="skills">
+<section class="section digital-twin" id="digital-twin">
     <div class="container">
-        <div class="section-header animate-on-scroll">
-            <span class="section-header__label">Engineering Stack</span>
-            <h2 class="section-header__title">Technical Competencies</h2>
-            <p class="section-header__desc">
-                Full-stack UAV development spanning flight autonomy, embedded hardware, physical simulation, and control systems engineering.
+        <div class="section-head animate-on-scroll">
+            <div>
+                <span class="section-head__eyebrow">02 — Interactive Simulation</span>
+                <h2 class="section-head__title">Autonomous Flight <em class="editorial-italic">Lab</em></h2>
+            </div>
+            <p class="section-head__desc">
+                Real-time 6-DOF WebGL digital twin of the Voyager heavy-lift hexacopter.
+                Examine live thrust-vector allocation, waypoint guidance, wind-gust rejection,
+                and asymmetric motor-out recovery directly in the browser.
+            </p>
+        </div>
+
+        <div class="twin-card animate-on-scroll" id="digital-twin-container">
+            <!-- 3D WebGL Viewport -->
+            <div class="twin-viewport">
+                <canvas id="twin-canvas" class="twin-canvas"></canvas>
+
+                <!-- Top Floating Bar -->
+                <div class="twin-overlay-top">
+                    <span class="twin-badge">
+                        <span class="twin-badge__dot" aria-hidden="true"></span>
+                        VOYAGER · 6-DOF TWIN
+                    </span>
+                    <div class="twin-toolbar" role="toolbar" aria-label="3D viewport display controls">
+                        <button type="button" class="twin-btn-icon is-active" id="twin-btn-vectors" aria-pressed="true" title="Toggle live 3D thrust vectors">
+                            Vectors
+                        </button>
+                        <button type="button" class="twin-btn-icon is-active" id="twin-btn-scan" aria-pressed="true" title="Toggle optical ground scan cone">
+                            Scan
+                        </button>
+                        <button type="button" class="twin-btn-icon" id="twin-btn-blueprint" aria-pressed="false" title="Toggle CAD wireframe blueprint mode">
+                            CAD
+                        </button>
+                        <button type="button" class="twin-btn-icon" id="twin-btn-cam-mode" title="Cycle camera angle (Orbit / Top / Low)">
+                            Cam: Orbit
+                        </button>
+                        <button type="button" class="twin-btn-icon" id="twin-btn-reset-cam" title="Reset Camera View">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Gimbal Attitude Horizon Overlay -->
+                <div class="twin-gimbal-hud">
+                    <div class="horizon-gauge" aria-hidden="true">
+                        <div class="horizon-gauge__sky"></div>
+                        <div class="horizon-gauge__ground"></div>
+                        <div class="horizon-gauge__bar" id="twin-horizon-bar"></div>
+                        <div class="horizon-gauge__reticle">
+                            <div class="reticle-center"></div>
+                            <div class="reticle-ladder" id="twin-horizon-ladder">
+                                <span class="ladder-line ladder-line--10">+10°</span>
+                                <span class="ladder-line ladder-line--0">0°</span>
+                                <span class="ladder-line ladder-line--n10">-10°</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="twin-euler-readouts">
+                        <div class="euler-item">
+                            <span class="euler-label">ROLL φ</span>
+                            <span class="euler-val" id="twin-hud-roll">0.0°</span>
+                        </div>
+                        <div class="euler-item">
+                            <span class="euler-label">PITCH θ</span>
+                            <span class="euler-val" id="twin-hud-pitch">0.0°</span>
+                        </div>
+                        <div class="euler-item">
+                            <span class="euler-label">YAW ψ</span>
+                            <span class="euler-val" id="twin-hud-yaw">0.0°</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="twin-overlay-bottom">
+                    <span class="twin-hint">Drag to orbit · Scroll to zoom</span>
+                    <span class="twin-status-pill" id="m4-badge">M4: NOMINAL</span>
+                </div>
+            </div>
+
+            <!-- Engineering Control Deck -->
+            <div class="twin-deck">
+                <!-- Flight Presets -->
+                <div class="deck-group">
+                    <div class="deck-group__title">Flight Modes &amp; Disturbances</div>
+                    <div class="preset-buttons">
+                        <button type="button" class="preset-btn is-active" id="preset-hover">Hover</button>
+                        <button type="button" class="preset-btn" id="preset-climb">Climb</button>
+                        <button type="button" class="preset-btn" id="preset-bank">Bank Turn</button>
+                        <button type="button" class="preset-btn preset-btn--patrol" id="preset-patrol">Waypoint Mission</button>
+                        <button type="button" class="preset-btn preset-btn--gust" id="preset-gust">Wind Gust</button>
+                        <button type="button" class="preset-btn preset-btn--fail" id="preset-motor-fail">
+                            <span id="fail-btn-text">Simulate M4 Failure</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Gimbal Sliders -->
+                <div class="deck-group">
+                    <div class="deck-group__title">Manual Attitude &amp; Altitude</div>
+                    <div class="slider-row">
+                        <label for="slider-roll">Roll (φ)</label>
+                        <input type="range" id="slider-roll" min="-30" max="30" value="0" step="1">
+                        <span class="slider-val" id="val-roll">0°</span>
+                    </div>
+                    <div class="slider-row">
+                        <label for="slider-pitch">Pitch (θ)</label>
+                        <input type="range" id="slider-pitch" min="-30" max="30" value="0" step="1">
+                        <span class="slider-val" id="val-pitch">0°</span>
+                    </div>
+                    <div class="slider-row">
+                        <label for="slider-yaw">Yaw (ψ)</label>
+                        <input type="range" id="slider-yaw" min="-180" max="180" value="0" step="2">
+                        <span class="slider-val" id="val-yaw">0°</span>
+                    </div>
+                    <div class="slider-row">
+                        <label for="slider-alt">Alt (Z)</label>
+                        <input type="range" id="slider-alt" min="0.5" max="8.0" value="2.5" step="0.1">
+                        <span class="slider-val" id="val-alt">2.5 m</span>
+                    </div>
+                </div>
+
+                <!-- Rotor Mixer Thrust Grid -->
+                <div class="deck-group">
+                    <div class="deck-group__title">Rotor Thrust Allocation (M1 – M6)</div>
+                    <div class="motor-grid">
+                        <div class="motor-item">
+                            <div class="motor-header"><span>M1 · FR CW</span><span class="motor-val" id="m-val-1">60.9 N</span></div>
+                            <div class="motor-bar-bg"><div class="motor-bar-fill" id="m-bar-1" style="width: 51%;"></div></div>
+                        </div>
+                        <div class="motor-item">
+                            <div class="motor-header"><span>M2 · R CCW</span><span class="motor-val" id="m-val-2">60.9 N</span></div>
+                            <div class="motor-bar-bg"><div class="motor-bar-fill" id="m-bar-2" style="width: 51%;"></div></div>
+                        </div>
+                        <div class="motor-item">
+                            <div class="motor-header"><span>M3 · RR CW</span><span class="motor-val" id="m-val-3">60.9 N</span></div>
+                            <div class="motor-bar-bg"><div class="motor-bar-fill" id="m-bar-3" style="width: 51%;"></div></div>
+                        </div>
+                        <div class="motor-item">
+                            <div class="motor-header"><span>M4 · RL CCW</span><span class="motor-val" id="m-val-4">60.9 N</span></div>
+                            <div class="motor-bar-bg"><div class="motor-bar-fill" id="m-bar-4" style="width: 51%;"></div></div>
+                        </div>
+                        <div class="motor-item">
+                            <div class="motor-header"><span>M5 · L CW</span><span class="motor-val" id="m-val-5">60.9 N</span></div>
+                            <div class="motor-bar-bg"><div class="motor-bar-fill" id="m-bar-5" style="width: 51%;"></div></div>
+                        </div>
+                        <div class="motor-item">
+                            <div class="motor-header"><span>M6 · FL CCW</span><span class="motor-val" id="m-val-6">60.9 N</span></div>
+                            <div class="motor-bar-bg"><div class="motor-bar-fill" id="m-bar-6" style="width: 51%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Telemetry Sparkline + Readouts -->
+                <div class="deck-group deck-group--sparkline">
+                    <div class="sparkline-head">
+                        <span class="deck-group__title">Live Thrust Response</span>
+                        <span class="sparkline-legend">N · 60 Hz</span>
+                    </div>
+                    <canvas id="twin-sparkline" class="twin-sparkline" width="320" height="46" aria-label="Real-time total thrust waveform"></canvas>
+                </div>
+
+                <!-- Telemetry Stats Strip -->
+                <div class="deck-telemetry-strip">
+                    <div class="telem-item">
+                        <span class="telem-label">Thrust</span>
+                        <span class="telem-val" id="twin-hud-thrust">365.8 N</span>
+                    </div>
+                    <div class="telem-item">
+                        <span class="telem-label">Est. Power</span>
+                        <span class="telem-val" id="twin-hud-power">5048 W</span>
+                    </div>
+                    <div class="telem-item">
+                        <span class="telem-label">TOW</span>
+                        <span class="telem-val">37.29 kg</span>
+                    </div>
+                    <div class="telem-item">
+                        <span class="telem-label">Target Z</span>
+                        <span class="telem-val" id="twin-hud-alt">2.50 m</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     TECHNICAL CAPABILITIES
+     ══════════════════════════════════════════════════════════════════ -->
+<section class="section skills" id="skills">
+    <div class="container">
+        <div class="section-head animate-on-scroll">
+            <div>
+                <span class="section-head__eyebrow">03 — Engineering Stack</span>
+                <h2 class="section-head__title">Technical Capabilities</h2>
+            </div>
+            <p class="section-head__desc">
+                Vertical competency across the UAV stack — from flight software and
+                control theory to embedded electronics, aerodynamics, and physics simulation.
             </p>
         </div>
 
         <div class="skills-grid">
             <div class="skills-card animate-on-scroll">
-                <div class="skills-card__header">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-                    <h3>Autonomous Flight & Robotics</h3>
+                <div class="skills-card__top">
+                    <span class="skills-card__num">01</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
                 </div>
+                <h3 class="skills-card__title">Autonomous Flight &amp; Robotics</h3>
                 <div class="skills-card__tags">
-                    <span class="tag tag--skill">ROS 2 (Humble)</span>
+                    <span class="tag tag--skill">ROS 2 Humble</span>
                     <span class="tag tag--skill">PX4 Autopilot</span>
                     <span class="tag tag--skill">MAVLink v2</span>
                     <span class="tag tag--skill">uXRCE-DDS</span>
@@ -192,10 +457,11 @@
             </div>
 
             <div class="skills-card animate-on-scroll">
-                <div class="skills-card__header">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="15" x2="23" y2="15"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="15" x2="4" y2="15"/></svg>
-                    <h3>Embedded Systems & FPGA</h3>
+                <div class="skills-card__top">
+                    <span class="skills-card__num">02</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="15" x2="23" y2="15"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="15" x2="4" y2="15"/></svg>
                 </div>
+                <h3 class="skills-card__title">Embedded Systems &amp; FPGA</h3>
                 <div class="skills-card__tags">
                     <span class="tag tag--skill">ESP32 (C/C++)</span>
                     <span class="tag tag--skill">Pixhawk FMU</span>
@@ -207,32 +473,34 @@
             </div>
 
             <div class="skills-card animate-on-scroll">
-                <div class="skills-card__header">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-                    <h3>Simulation, Aerodynamics & CAD</h3>
+                <div class="skills-card__top">
+                    <span class="skills-card__num">03</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
                 </div>
+                <h3 class="skills-card__title">Simulation, Aerodynamics &amp; CAD</h3>
                 <div class="skills-card__tags">
                     <span class="tag tag--skill">Gazebo / Ignition</span>
                     <span class="tag tag--skill">MuJoCo Physics</span>
                     <span class="tag tag--skill">BEM Aerodynamics</span>
-                    <span class="tag tag--skill">FreeCAD (3D CAD)</span>
+                    <span class="tag tag--skill">FreeCAD 3D CAD</span>
                     <span class="tag tag--skill">KiCad EDA</span>
                     <span class="tag tag--skill">MATLAB / Simulink</span>
                 </div>
             </div>
 
             <div class="skills-card animate-on-scroll">
-                <div class="skills-card__header">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-                    <h3>Control Systems & Languages</h3>
+                <div class="skills-card__top">
+                    <span class="skills-card__num">04</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
                 </div>
+                <h3 class="skills-card__title">Control Systems &amp; Languages</h3>
                 <div class="skills-card__tags">
-                    <span class="tag tag--skill">C++ (Modern)</span>
+                    <span class="tag tag--skill">Modern C++</span>
                     <span class="tag tag--skill">Python</span>
                     <span class="tag tag--skill">Cascaded PID / 6-DOF</span>
                     <span class="tag tag--skill">Null-Space Control</span>
-                    <span class="tag tag--skill">DSP & Filtering</span>
-                    <span class="tag tag--skill">Git / CI Workflow</span>
+                    <span class="tag tag--skill">DSP &amp; Filtering</span>
+                    <span class="tag tag--skill">pybind11 / CI</span>
                 </div>
             </div>
         </div>
@@ -240,51 +508,84 @@
 </section>
 
 <!-- ══════════════════════════════════════════════════════════════════
-     ABOUT
+     ABOUT — ENGINEERING PHILOSOPHY & PROFILE BENTO
      ══════════════════════════════════════════════════════════════════ -->
-<section class="about" id="about">
+<section class="section about" id="about">
     <div class="container">
-        <div class="section-header animate-on-scroll">
-            <span class="section-header__label">Background</span>
-            <h2 class="section-header__title">About</h2>
+        <div class="section-head animate-on-scroll">
+            <div>
+                <span class="section-head__eyebrow">04 — Profile &amp; Philosophy</span>
+                <h2 class="section-head__title">Built across the entire <em class="editorial-italic">stack.</em></h2>
+            </div>
+            <p class="section-head__desc">
+                Bridging control theory, embedded electronics, and physical airframes —
+                with a bias toward systems that fly in the real world.
+            </p>
         </div>
-        <div class="about__content animate-on-scroll">
-            <div class="about__text">
-                <p>
-                    I'm an Electronic Systems undergraduate at <strong>IIT Madras</strong> 
-                    who'd rather build the thing that flies than just study why it does.
-                </p>
-                <p>
-                    My focus is <strong>autonomous aerial systems</strong> — the kind of 
-                    drone work that sits at the intersection of control theory, embedded 
-                    hardware, and just enough stubbornness to debug a flight controller at 
-                    2 AM. From full airframe engineering and BEM rotor analysis to PX4 
-                    autonomy stacks and MAVLink telemetry bridges, I work across every 
-                    layer of the UAV stack.
-                </p>
-                <p>
-                    I'm working toward research and engineering roles in defence and 
-                    autonomous UAV systems — organisations like <strong>ideaForge</strong>, 
-                    <strong>Garuda Aerospace</strong>, <strong>Throttle Aerospace</strong>, 
-                    <strong>DRDO ADE</strong>, and applied research labs are on my radar.
-                </p>
-                <p>
-                    The bigger goal beyond that: build a <strong>"Made in India" drone 
-                    technology company</strong> from the ground up — flight controller, 
-                    ground control station, telemetry, the whole stack, not just one 
-                    layer of it.
-                </p>
-                <!-- PLACEHOLDER: Resume download link — uncomment when PDF is ready
-                <a href="{{ url_for('static', filename='resume.pdf') }}" class="btn btn--primary" target="_blank">
-                    Download Resume
-                </a>
-                -->
+
+        <div class="about__bento animate-on-scroll">
+            <!-- Narrative Column -->
+            <div class="about__narrative sheen-card">
+                <blockquote class="about__quote">
+                    “True mastery of flight lies not in theory alone, but in engineering the vehicle that commands the air.”
+                </blockquote>
+                <div class="about__prose">
+                    <p>
+                        As an Electronic Systems undergraduate at <strong>IIT Madras</strong>, I specialize in
+                        <strong>autonomous aerial systems</strong> — operating at the convergence of flight
+                        control theory, embedded avionics, and deterministic autonomy software.
+                    </p>
+                    <p>
+                        My work spans the complete vertical of UAV development: from heavy-lift airframe
+                        sizing, BEM rotor aerodynamics, and asymmetric motor-out FEA to PX4 &amp; ROS&nbsp;2
+                        autonomy stacks, safety-verified LLM flight agents, and 100&nbsp;Hz ESP32 MAVLink
+                        telemetry hardware.
+                    </p>
+                    <p>
+                        My long-term vision is to architect a sovereign, <strong>“Made in India” autonomous
+                        UAV platform</strong> from first principles — uniting flight controller, ground
+                        control station, telemetry link, and airframe into a single cohesive stack.
+                    </p>
+                </div>
+
+                <div class="about__ecosystem">
+                    <span class="about__sub-label">Target R&amp;D &amp; Defence Ecosystem</span>
+                    <div class="about__org-chips">
+                        <span class="org-chip">ideaForge</span>
+                        <span class="org-chip">DRDO ADE</span>
+                        <span class="org-chip">Garuda Aerospace</span>
+                        <span class="org-chip">Throttle Aerospace</span>
+                        <span class="org-chip">Applied Robotics Labs</span>
+                    </div>
+                </div>
             </div>
-            <div class="about__avatar">
-                {% if stats.avatar_url %}
-                <img src="{{ stats.avatar_url }}" alt="Vaibhav Parashari" loading="lazy">
-                {% endif %}
-            </div>
+
+            <!-- Right Column: Pillars & Credentials -->
+            <aside class="about__pillars">
+                <div class="pillar-card sheen-card">
+                    <span class="pillar-card__num">01</span>
+                    <h3 class="pillar-card__title">Deterministic Autonomy</h3>
+                    <p class="pillar-card__desc">
+                        Cascaded 6-DOF control, hard-bounded physical safety envelopes, and low-latency PX4 / ROS&nbsp;2 middleware verified across MuJoCo, Gazebo, and custom C++ physics.
+                    </p>
+                </div>
+
+                <div class="pillar-card sheen-card">
+                    <span class="pillar-card__num">02</span>
+                    <h3 class="pillar-card__title">Airframe &amp; Propulsion</h3>
+                    <p class="pillar-card__desc">
+                        First-principles sizing, BEM rotor aerodynamics, asymmetric motor-out structural FEA, parametric FreeCAD modeling, and high-specific-energy battery architecture.
+                    </p>
+                </div>
+
+                <div class="pillar-card sheen-card">
+                    <span class="pillar-card__num">03</span>
+                    <h3 class="pillar-card__title">Embedded Avionics</h3>
+                    <p class="pillar-card__desc">
+                        Bare-metal C++ on ESP32 and Pixhawk, Mahony AHRS inertial fusion, MAVLink&nbsp;v2 UDP telemetry, KiCad power schematics, and iCE40 FPGA digital synthesis.
+                    </p>
+                </div>
+            </aside>
         </div>
     </div>
 </section>
@@ -292,25 +593,36 @@
 <!-- ══════════════════════════════════════════════════════════════════
      CONTACT
      ══════════════════════════════════════════════════════════════════ -->
-<section class="contact" id="contact">
+<section class="section contact" id="contact">
     <div class="container">
-        <div class="section-header animate-on-scroll">
-            <span class="section-header__label">Get in Touch</span>
-            <h2 class="section-header__title">Let's Build Something</h2>
-            <p class="section-header__desc">
-                Interested in autonomous systems, drone engineering, or just want to connect?
+        <div class="contact__panel sheen-card animate-on-scroll">
+            <span class="section-head__eyebrow">05 — Correspondence</span>
+            <h2 class="contact__title">Let's engineer something that <em class="editorial-italic">flies.</em></h2>
+            <p class="contact__desc">
+                Available for autonomous UAV research collaborations, flight-systems engineering
+                roles, and technical discussions across control theory and embedded avionics.
             </p>
-        </div>
-        <div class="contact__actions animate-on-scroll">
-            <a href="mailto:bishuparashari4@gmail.com" class="btn btn--primary btn--large">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                bishuparashari4@gmail.com
-            </a>
-            <a href="https://github.com/Bishu-crypto" target="_blank" rel="noopener" class="btn btn--ghost btn--large">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                GitHub Profile
-            </a>
+            <div class="contact__actions">
+                <a href="mailto:bishuparashari4@gmail.com" class="btn btn--primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    bishuparashari4@gmail.com
+                </a>
+                <button type="button" class="btn btn--ghost" id="copy-email-btn" data-email="bishuparashari4@gmail.com">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <span id="copy-email-label">Copy Email</span>
+                </button>
+                <a href="https://github.com/Bishu-crypto" target="_blank" rel="noopener noreferrer" class="btn btn--subtle">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                    GitHub Profile
+                </a>
+            </div>
         </div>
     </div>
 </section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/three.min.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/hero-3d.js') }}?v=3" defer></script>
+<script src="{{ url_for('static', filename='js/digital-twin.js') }}?v=3" defer></script>
 {% endblock %}

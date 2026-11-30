@@ -20,21 +20,29 @@ PROJECTS = [
     {
         "id": "heavy-lift-hexacopter",
         "title": "Heavy-Lift Hexacopter",
+        "domain": "Airframe & Propulsion Engineering",
+        "filter_group": "hardware",
+        "year": "2026",
+        "role": "Lead Airframe & Propulsion Engineer",
         "category": "drone",
         "status": "complete",
         "featured": True,
         "repo": "quadcopter-autonomy",
         "path": "projects/heavy-lift-uav",
         "short_description": (
-            "End-to-end airframe engineering for a battery-electric hexacopter "
-            "designed to carry a 10 kg payload over a 60 km round-trip range. "
-            "Covers geometry sizing, iterative mass-budget convergence, Blade "
-            "Element Momentum (BEM) rotor aerodynamics, FEA structural analysis "
-            "under asymmetric motor-out recovery loads, 3D parametric CAD "
-            "(FreeCAD), KiCad electrical schematics, and a three-tier battery "
-            "sourcing study anchored on the Leolus Energy Nexfly (350 Wh/kg) "
+            "First-principles airframe architecture for a battery-electric heavy-lift "
+            "hexacopter engineered for a 10 kg payload across a 60 km round-trip envelope. "
+            "Encompasses iterative mass-budget convergence, Blade Element Momentum (BEM) "
+            "rotor aerodynamics, finite-element structural verification under asymmetric "
+            "motor-out recovery loads, parametric FreeCAD geometry, KiCad power schematics, "
+            "and a three-tier energy study anchored on the Leolus Energy Nexfly (350 Wh/kg) "
             "semi-solid-state cell."
         ),
+        "highlights": [
+            {"label": "Payload Capacity", "value": "10 kg"},
+            {"label": "Mission Envelope", "value": "60 km"},
+            {"label": "Specific Energy", "value": "350 Wh/kg"},
+        ],
         "tech_stack": [
             "Python", "FreeCAD", "KiCad", "BEM Simulation",
             "FEA", "CAD/CAM", "Propulsion Sizing",
@@ -43,23 +51,68 @@ PROJECTS = [
         "banner_image": "images/projects/heavy-lift-hexacopter-banner.png",
     },
     # ------------------------------------------------------------------
-    # 2. PX4 SITL + ROS 2 Autonomy Stack — software & flight stack
+    # 2. NL-Drone-Agent — natural-language drone autonomy & simulation
+    # ------------------------------------------------------------------
+    {
+        "id": "nl-drone-agent",
+        "title": "NL-Drone-Agent",
+        "domain": "Cognitive Autonomy & Physics Simulation",
+        "filter_group": "simulation",
+        "year": "2026",
+        "role": "Autonomy Systems Architect",
+        "category": "drone",
+        "status": "complete",
+        "featured": True,
+        "repo": "quadcopter-autonomy",
+        "path": "projects/nl-drone-agent",
+        "short_description": (
+            "Deterministic natural-language flight architecture for autonomous UAVs. "
+            "High-level intent flows through an LLM tool-calling interface, a hard-bounded "
+            "safety verification gate, and a cascaded 6-DOF position and attitude controller — "
+            "enforcing strict separation where the model proposes and deterministic physics "
+            "disposes. Engineered with a backend-agnostic simulation layer bridging MuJoCo "
+            "and a custom headless C++ 6-DOF engine (voyager-sim) via pybind11, validated "
+            "to sub-millimeter trajectory agreement."
+        ),
+        "highlights": [
+            {"label": "Trajectory Parity", "value": "< 1 mm"},
+            {"label": "Physics Backends", "value": "MuJoCo / C++"},
+            {"label": "Safety Envelope", "value": "Deterministic"},
+        ],
+        "tech_stack": [
+            "Python", "C++", "MuJoCo", "pybind11",
+            "LLM Tool-Calling", "6-DOF Control", "Safety Bounds",
+        ],
+        "card_image": "images/projects/nl-drone-agent-card.png",
+        "banner_image": "images/projects/nl-drone-agent-banner.png",
+    },
+    # ------------------------------------------------------------------
+    # 3. PX4 SITL + ROS 2 Autonomy Stack — software & flight stack
     # ------------------------------------------------------------------
     {
         "id": "px4-sitl-autonomy",
         "title": "PX4 SITL + ROS 2 Autonomy Stack",
+        "domain": "Flight Middleware & Autonomous Navigation",
+        "filter_group": "autonomy",
+        "year": "2025",
+        "role": "Flight Software Engineer",
         "category": "drone",
         "status": "complete",
         "featured": True,
         "repo": "quadcopter-autonomy",
         "path": None,  # repo-root README covers this project
         "short_description": (
-            "Full autonomous flight stack built on PX4 SITL and ROS 2 Humble. "
-            "Integrates uXRCE-DDS for real-time PX4 ↔ ROS 2 bridging, "
-            "QGroundControl mission planning, and a 7-waypoint autonomous "
-            "mission validated in Gazebo simulation. Paralleled with a "
-            "physical F450 quadcopter hardware build for flight testing."
+            "End-to-end autonomous flight stack uniting PX4 SITL with ROS 2 Humble over "
+            "a low-latency uXRCE-DDS transport bridge. Integrates QGroundControl mission "
+            "orchestration and a closed-loop 7-waypoint autonomous profile verified in "
+            "Gazebo simulation, developed in tandem with a physical F450 quadcopter "
+            "testbed for real-world flight validation."
         ),
+        "highlights": [
+            {"label": "Transport Bridge", "value": "uXRCE-DDS"},
+            {"label": "Autonomous Profile", "value": "7 Waypoints"},
+            {"label": "Validation Platform", "value": "F450 + SITL"},
+        ],
         "tech_stack": [
             "PX4", "ROS 2 Humble", "Gazebo", "uXRCE-DDS",
             "QGroundControl", "C++", "Python", "F450 Hardware",
@@ -68,25 +121,32 @@ PROJECTS = [
         "banner_image": "images/projects/px4-sitl-autonomy-banner.png",
     },
     # ------------------------------------------------------------------
-    # 3. Drone Attitude Monitor — MAVLink telemetry system
+    # 4. Drone Attitude Monitor — MAVLink telemetry system
     # ------------------------------------------------------------------
     {
         "id": "drone-attitude-monitor",
         "title": "Drone Attitude Monitor",
+        "domain": "Embedded Avionics & Telemetry",
+        "filter_group": "hardware",
+        "year": "2025",
+        "role": "Embedded Firmware Engineer",
         "category": "drone",
         "status": "complete",
         "featured": True,
         "repo": "drone-attitude-monitor",
         "path": None,  # lives at repo root — separate repo, no subfolder
         "short_description": (
-            "Real-time 6-DOF attitude telemetry system built from scratch on "
-            "an ESP32. Reads raw IMU data from an MPU6050, runs a Mahony AHRS "
-            "filter at 100 Hz for stable roll/pitch/yaw estimation, and "
-            "streams wirelessly to QGroundControl via MAVLink v2 over WiFi "
-            "UDP — the same protocol used by ArduPilot and PX4 autopilots. "
-            "Includes a browser-based dashboard with live WebSocket data and "
-            "a full GPIO REST API for pin control."
+            "Bare-metal 6-DOF attitude estimation and telemetry unit built from the "
+            "ground up on an ESP32. Samples raw MPU6050 inertial measurements through "
+            "a 100 Hz Mahony AHRS filter for drift-resistant orientation tracking, "
+            "streaming directly to QGroundControl via MAVLink v2 over WiFi UDP alongside "
+            "a live WebSocket diagnostic interface and GPIO REST control surface."
         ),
+        "highlights": [
+            {"label": "Estimation Rate", "value": "100 Hz AHRS"},
+            {"label": "Telemetry Link", "value": "MAVLink v2"},
+            {"label": "Hardware Core", "value": "ESP32 + IMU"},
+        ],
         "tech_stack": [
             "ESP32", "C++", "MPU6050", "MAVLink v2",
             "Mahony AHRS", "QGroundControl", "WebSocket", "REST API",
@@ -95,60 +155,39 @@ PROJECTS = [
         "banner_image": "images/projects/drone-attitude-monitor-banner.png",
     },
     # ------------------------------------------------------------------
-    # 4. Aerial Manipulator — hexacopter + 3-DOF arm
+    # 5. Aerial Manipulator — hexacopter + 3-DOF arm
     # ------------------------------------------------------------------
     {
         "id": "aerial-manipulator",
         "title": "Aerial Manipulator",
+        "domain": "Coupled Control & Aerial Manipulation",
+        "filter_group": "autonomy",
+        "year": "2025",
+        "role": "Controls & Robotics Researcher",
         "category": "drone",
         "status": "complete",
         "featured": True,
         "repo": "quadcopter-autonomy",
         "path": "projects/aerial_manipulator_path_following",
         "short_description": (
-            "Hexacopter equipped with a 3-DOF robotic manipulator arm for "
-            "in-flight anomaly detection and interaction. Features a deployed "
-            "detection model and energy-optimal path-following control based "
-            "on Carvajal et al. (2023), using null-space redundancy resolution "
-            "to minimise actuator energy while tracking end-effector paths. "
-            "Simulated in Gazebo with PX4 SITL integration."
+            "Coupled hexacopter and 3-DOF robotic manipulator platform engineered for "
+            "in-flight visual inspection and physical interaction. Combines a deployed "
+            "anomaly-detection pipeline with energy-optimal path-following control "
+            "(Carvajal et al., 2023), leveraging null-space redundancy resolution to "
+            "minimize actuator effort while maintaining end-effector trajectory accuracy "
+            "in Gazebo and PX4 SITL."
         ),
+        "highlights": [
+            {"label": "End-Effector", "value": "3-DOF Arm"},
+            {"label": "Control Synthesis", "value": "Null-Space"},
+            {"label": "Simulation Suite", "value": "Gazebo + PX4"},
+        ],
         "tech_stack": [
             "ROS 2", "PX4 SITL", "Gazebo", "Python",
             "Null-Space Control", "Path Planning", "Computer Vision",
         ],
         "card_image": "images/projects/aerial-manipulator-card.png",
         "banner_image": "images/projects/aerial-manipulator-banner.png",
-    },
-    # ------------------------------------------------------------------
-    # 5. NL-Drone-Agent — natural-language drone autonomy & simulation
-    # ------------------------------------------------------------------
-    {
-        "id": "nl-drone-agent",
-        "title": "NL-Drone-Agent",
-        "category": "drone",
-        "status": "complete",
-        "featured": True,
-        "repo": "quadcopter-autonomy",
-        "path": "projects/nl-drone-agent",
-        "short_description": (
-            "Natural-language flight control for autonomous UAVs. Plain "
-            "English commands pass through an LLM tool-calling layer, a "
-            "deterministic safety validation layer with hard physical bounds, "
-            "and a cascaded 6-DOF position and attitude controller before "
-            "ever reaching the vehicle — the LLM proposes, the safety layer "
-            "disposes. Features a swappable physics simulation backend "
-            "between MuJoCo and a custom-built headless C++ 6-DOF physics "
-            "engine (voyager-sim) bridged via pybind11 with zero changes to "
-            "the language or safety stack, verified across full autonomous "
-            "missions with sub-millimeter trajectory agreement."
-        ),
-        "tech_stack": [
-            "Python", "C++", "MuJoCo", "pybind11",
-            "LLM Tool-Calling", "6-DOF Control", "Safety Bounds",
-        ],
-        "card_image": "images/projects/nl-drone-agent-card.png",
-        "banner_image": "images/projects/nl-drone-agent-banner.png",
     },
 ]
 
@@ -171,3 +210,14 @@ def get_project_by_id(project_id: str) -> dict | None:
         if p["id"] == project_id:
             return p
     return None
+
+
+def get_adjacent_projects(project_id: str) -> tuple[dict | None, dict | None]:
+    """Return (previous_project, next_project) in portfolio order."""
+    ordered = get_drone_projects()
+    for idx, proj in enumerate(ordered):
+        if proj["id"] == project_id:
+            prev_proj = ordered[idx - 1] if idx > 0 else None
+            next_proj = ordered[idx + 1] if idx < len(ordered) - 1 else None
+            return prev_proj, next_proj
+    return None, None
